@@ -78,11 +78,18 @@ public final class ModuleManager {
             if (m.enabled()) m.tick(client);
         }
     }
+    private static void drawBorder(DrawContext ctx, int x, int y, int width, int height, int color) {
+        ctx.fill(x, y, x + width, y + 1, color);
+        ctx.fill(x, y + height - 1, x + width, y + height, color);
+        ctx.fill(x, y, x + 1, y + height, color);
+        ctx.fill(x + width - 1, y, x + width, y + height, color);
+    }
+
     public void renderHud(MinecraftClient client, DrawContext ctx) {
         if (client.player == null || client.options.hudHidden) return;
         int x = 8, y = 8;
         ctx.fill(x, y, x + 126, y + 22, 0xD91A1514);
-        ctx.drawBorder(x, y, 126, 22, 0xFFFFA52B);
+        drawBorder(ctx, x, y, 126, 22, 0xFFFFA52B);
         ctx.drawTextWithShadow(client.textRenderer, "◆ Mango Client", x + 7, y + 7, 0xFFFFB43B);
         List<Module> active = modules.stream().filter(Module::enabled)
             .sorted((a,b) -> Integer.compare(b.name().length(), a.name().length())).toList();

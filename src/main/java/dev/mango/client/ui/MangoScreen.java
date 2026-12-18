@@ -2,7 +2,7 @@ package dev.mango.client.ui;
 
 import dev.mango.client.MangoClient;
 import dev.mango.client.module.Module;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.DrawContext;\nimport net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import java.util.List;
@@ -22,7 +22,7 @@ public final class MangoScreen extends Screen {
     @Override public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         renderBackground(ctx, mouseX, mouseY, delta);
         ctx.fill(panelX, panelY, panelX + 400, panelY + 250, 0xF0181412);
-        ctx.drawBorder(panelX, panelY, 400, 250, 0xFFFFA52B);
+        drawBorder(ctx, panelX, panelY, 400, 250, 0xFFFFA52B);
         ctx.drawTextWithShadow(textRenderer, "Mango Client", panelX + 14, panelY + 12, 0xFFFFB52E);
         int tx = panelX + 14;
         for (String t : TABS) {
@@ -38,7 +38,7 @@ public final class MangoScreen extends Screen {
                     && mouseY >= y && mouseY <= y + 25;
                 int bg = m.enabled() ? 0xFF49301D : (hover ? 0xFF302723 : 0xFF241E1B);
                 ctx.fill(panelX + 12, y, panelX + 388, y + 25, bg);
-                ctx.drawBorder(panelX + 12, y, 376, 25, m.enabled() ? 0xFFFFA52B : 0xFF51443C);
+                drawBorder(ctx, panelX + 12, y, 376, 25, m.enabled() ? 0xFFFFA52B : 0xFF51443C);
                 ctx.drawTextWithShadow(textRenderer, m.name(), panelX + 20, y + 4,
                     m.enabled() ? 0xFFFFC15A : 0xFFE8DED5);
                 ctx.drawText(textRenderer, m.description(), panelX + 20, y + 14, 0xFFB5A79D, false);
@@ -70,7 +70,14 @@ public final class MangoScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
+    }
+
+    private static void drawBorder(DrawContext ctx, int x, int y, int width, int height, int color) {
+        ctx.fill(x, y, x + width, y + 1, color);
+        ctx.fill(x, y + height - 1, x + width, y + height, color);
+        ctx.fill(x, y, x + 1, y + height, color);
+        ctx.fill(x + width - 1, y, x + width, y + height, color);
     }
 
     @Override public boolean shouldPause() { return false; }
