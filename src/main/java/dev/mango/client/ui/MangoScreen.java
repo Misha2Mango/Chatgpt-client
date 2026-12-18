@@ -2,7 +2,8 @@ package dev.mango.client.ui;
 
 import dev.mango.client.MangoClient;
 import dev.mango.client.module.Module;
-import net.minecraft.client.gui.DrawContext;\nimport net.minecraft.client.gui.Click;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import java.util.List;
