@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "mangoclient",
+  "version": "${version}",
+  "name": "Mango Client",
+  "description": "A single-player client-side utility and visual mod.",
+  "authors": ["Mango Client"],
+  "environment": "client",
+  "entrypoints": { "client": ["dev.mango.client.MangoClient"] },
+  "mixins": ["mangoclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
