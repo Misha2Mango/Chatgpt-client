@@ -52,7 +52,10 @@ public final class MangoScreen extends Screen {
         super.render(ctx, mouseX, mouseY, delta);
     }
 
-    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    @Override public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
         if (button == 0) {
             int tx = panelX + 14;
             for (String t : TABS) {
